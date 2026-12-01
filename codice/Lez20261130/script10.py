@@ -10,8 +10,8 @@ accesso_consentito = utente_attivo and password_corretta and not account_bloccat
 print("Accesso consentito:", accesso_consentito)
 
 
-porta = 442
+porta = 443
 serivzio_attivo = False
 
-if porta == 443 or porta == 8080 and serivzio_attivo:
+if (porta == 443 or porta == 8080) and serivzio_attivo:
     print("Connessione sicura")
