@@ -29,10 +29,10 @@ def get_automobili():
 
     lista_automobili = [dict(row) for row in rows] # list comprehension
 
-    automobili_json = json.dumps([dict(row) for row in rows])
+    # automobili_json = json.dumps([dict(row) for row in rows])
 
     conn.close()
-    return automobili_json
+    return lista_automobili
 
 
 
