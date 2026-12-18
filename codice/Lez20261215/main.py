@@ -1,4 +1,5 @@
 from fastapi import FastAPI, HTTPException, Query
+from fastapi.middleware.cors import CORSMiddleware
 import sqlite3
 import json
 
@@ -9,10 +10,21 @@ app = FastAPI(
     version="1.0.0"
 )
 
+# gestisco le policy di sicurezza per le richieste cross-origin (CORS)
+
+origins = ["*"]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"]
+)
 
 @app.get("/")
 def home():
-    return {"message": "Benvenuto nell'esercizio FastAPI!"}
+    return {"message": "Benvenuto nell'esercizio FastAPI! Oggi siamo in FAD :("}
 
 @app.get("/automobili")
 def get_automobili():
